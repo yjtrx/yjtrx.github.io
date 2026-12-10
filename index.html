@@ -108,6 +108,7 @@
   .chip::before{content:"#";color:var(--mut)}
   .card .glink{font-size:13px;font-weight:500;color:var(--green);text-decoration:none}
   .card .glink:hover{text-shadow:var(--glow);text-decoration:underline}
+  .card .links{display:flex;flex-wrap:wrap;gap:18px}
   .card .soon{font-size:13px;font-weight:500;color:var(--mut)}
   .card .soon::before{content:"● ";font-size:9px;vertical-align:middle}
 
@@ -263,6 +264,14 @@
   <div class="wrap">
     <div class="sec-label">ls projects/</div>
     <div class="grid">
+
+      <div class="card">
+        <div class="tag">LLM · RAG · Evaluation · Live demo</div>
+        <h3>RAG from Primitives: Cited Answers Over AI Papers</h3>
+        <p>Retrieval-augmented question answering over two AI papers, built without LangChain or LlamaIndex: page-bounded chunking, Gemini embeddings, exact NumPy cosine search, and grounded generation that cites the file and page for every claim. Evaluated on a hand-verified 25-question set: 90.5% hit@3 retrieval, 66.7% answer accuracy and 100% refusal on unanswerable questions. Error analysis showed 5 of 7 wrong answers had the right page retrieved, so the bottleneck is generation (tables, multi-part questions), not search.</p>
+        <div class="chips"><span class="chip">Gemini</span><span class="chip">NumPy</span><span class="chip">RAG Evaluation</span><span class="chip">PyMuPDF</span></div>
+        <div class="links"><a class="glink" href="https://ask-the-papers.streamlit.app/" target="_blank" rel="noopener">try the live demo →</a><a class="glink" href="https://github.com/yjtrx/rag-from-primitives" target="_blank" rel="noopener">view on github →</a></div>
+      </div>
 
       <div class="card">
         <div class="tag">LLM · Applied NLP</div>
