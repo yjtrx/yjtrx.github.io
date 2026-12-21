@@ -112,6 +112,21 @@
   .card .soon{font-size:13px;font-weight:500;color:var(--mut)}
   .card .soon::before{content:"● ";font-size:9px;vertical-align:middle}
 
+  .sec-intro{font-size:14px;color:var(--mut);margin:-10px 0 24px;max-width:700px}
+  .card .ctx{font-size:12px;color:var(--mut);margin-bottom:6px}
+  .card .impact{font-size:13px;color:var(--green);border-left:2px solid var(--green);padding:6px 10px;margin:0 0 14px;background:var(--panel2);border-radius:0 6px 6px 0}
+  .card .impact::before{content:"\25B8  ";}
+  .subhead{font-size:13px;color:var(--mut);margin:40px 0 16px}
+  .subhead::before{content:"$ ";color:var(--green);text-shadow:var(--glow)}
+  .more{list-style:none;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+  .more li{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mut);line-height:1.6}
+  .more li:last-child{border-bottom:0}
+  .more b{color:var(--dim);font-weight:700}
+  .more .where{color:var(--green);font-size:12px}
+  .ach{display:flex;flex-wrap:wrap;gap:10px}
+  .ach span{font-size:13px;color:var(--dim);border:1px solid var(--line);padding:8px 13px;border-radius:6px;background:var(--panel)}
+  .ach span::before{content:"\2605";color:var(--green);margin-right:7px}
+
   /* Skills */
   .skillgrid{display:flex;flex-wrap:wrap;gap:8px}
   .skill{font-size:13px;color:var(--dim);border:1px solid var(--line);padding:7px 13px;border-radius:6px}
@@ -156,7 +171,7 @@
     <div class="prompt">visitor@yjtrx:~$ <b>whoami</b></div>
     <h1>Yashraj Gautam Tambe<span class="cursor"></span></h1>
     <div class="role">AI/ML Engineer · Computer Vision · LLM &amp; RAG Systems · Imitation Learning</div>
-    <p class="intro">Machine learning engineer with ~4 years of experience building production LLM/RAG pipelines, computer-vision perception systems, and imitation-learning agents. Currently completing an MS in Applied Machine Intelligence (Healthcare) at Northeastern University.</p>
+    <p class="intro">Machine learning engineer with ~4 years of experience building production LLM/RAG pipelines, computer-vision perception systems, and imitation-learning agents. Recent MS graduate in Applied Machine Intelligence (Healthcare concentration) from Northeastern University.</p>
     <div class="cta">
       <a class="btn primary" href="#projects">view projects</a>
       <a class="btn ghost" href="mailto:tambe.y@northeastern.edu">get in touch</a>
@@ -263,40 +278,105 @@
 <section id="projects" class="reveal">
   <div class="wrap">
     <div class="sec-label">ls projects/</div>
+    <p class="sec-intro">Each project: what I built, and what it measurably changed.</p>
     <div class="grid">
 
       <div class="card">
+        <div class="ctx">Personal project · 2026</div>
         <div class="tag">LLM · RAG · Evaluation · Live demo</div>
         <h3>RAG from Primitives: Cited Answers Over AI Papers</h3>
-        <p>Retrieval-augmented question answering over two AI papers, built without LangChain or LlamaIndex: page-bounded chunking, Gemini embeddings, exact NumPy cosine search, and grounded generation that cites the file and page for every claim. Evaluated on a hand-verified 25-question set: 90.5% hit@3 retrieval and 100% refusal on unanswerable questions. Error analysis showed 5 of 7 wrong answers had the right page retrieved, so the bottleneck is generation (tables, multi-part questions), not search.</p>
+        <p>Retrieval-augmented question answering over two AI papers, built without LangChain or LlamaIndex: page-bounded chunking, Gemini embeddings, exact NumPy cosine search, and grounded generation that cites the file and page for every claim. Error analysis showed 5 of 7 wrong answers had the right page retrieved, so the bottleneck is generation (tables, multi-part questions), not search.</p>
+        <div class="impact">90.5% hit@3 retrieval · 100% refusal on unanswerable questions (hand-verified 25-question set)</div>
         <div class="chips"><span class="chip">Gemini</span><span class="chip">NumPy</span><span class="chip">RAG Evaluation</span><span class="chip">PyMuPDF</span></div>
         <div class="links"><a class="glink" href="https://ask-the-papers.streamlit.app/" target="_blank" rel="noopener">try the live demo →</a><a class="glink" href="https://github.com/yjtrx/rag-from-primitives" target="_blank" rel="noopener">view on github →</a></div>
       </div>
 
       <div class="card">
-        <div class="tag">LLM · Applied NLP</div>
+        <div class="ctx">Northeastern University · 2026 · team lead</div>
+        <div class="tag">LLM · Applied NLP · Fintech</div>
         <h3>CLAIRE: LLM-Powered Consumer Complaint Intake &amp; Resolution Engine</h3>
-        <p>A GPT-4o-mini engine (led as a 4-person team) that ingests CFPB consumer complaints, categorizes issue type across the official taxonomy, and returns the resolution SLA, with prompt-version caching for reproducibility and a batch per-class accuracy evaluation. Few-shot prompting plus near-equivalence taxonomy grouping lifted issue-classification accuracy from 56% to 80% over a 10,885-complaint split. Deployed as a Streamlit app.</p>
+        <p>A GPT-4o-mini engine, built leading a 4-person team, that ingests CFPB consumer complaints, categorizes issue type across the official taxonomy, and returns the resolution SLA, with prompt-version caching for reproducibility and a batch per-class accuracy evaluation. Few-shot prompting plus near-equivalence taxonomy grouping drove the gains. Deployed as a Streamlit app.</p>
+        <div class="impact">Issue-classification accuracy 56% → 80% over a 10,885-complaint split</div>
         <div class="chips"><span class="chip">GPT-4o-mini</span><span class="chip">Few-Shot Prompting</span><span class="chip">Streamlit</span><span class="chip">Evaluation</span></div>
         <a class="glink" href="https://github.com/yjtrx/CLAIRE" target="_blank" rel="noopener">view on github →</a>
       </div>
 
       <div class="card">
-        <div class="tag">Computer Vision · Perception</div>
-        <h3>6-DoF Object Pose Estimation</h3>
-        <p>A pose-estimation pipeline built on FoundationPose and evaluated on the LM-O dataset across four validated stages, with an RViz2 visualizer for inspecting predicted poses.</p>
-        <div class="chips"><span class="chip">FoundationPose</span><span class="chip">LM-O</span><span class="chip">ROS2/RViz2</span><span class="chip">Python</span></div>
-        <a class="glink" href="https://github.com/yjtrx/6D_object_pose_estimation" target="_blank" rel="noopener">view on github →</a>
+        <div class="ctx">Tata Elxsi · 2023 · client work</div>
+        <div class="tag">LLM · RAG · Robotics</div>
+        <h3>Natural Language → Robotic Behavior Trees</h3>
+        <p>An LLM system that converts high-level natural-language instructions into executable robotic behavior trees with GPT-3.5-turbo, grounded on the robot's available skills through a Weaviate knowledge base. Researched and implemented Chain-of-Thought and Few-Shot prompting techniques from published papers to improve output quality.</p>
+        <div class="impact">Co-delivered in ~2 months · formal Customer Appreciation · showcased at iREX 2023, Tokyo</div>
+        <div class="chips"><span class="chip">GPT-3.5-turbo</span><span class="chip">Prompt Engineering</span><span class="chip">RAG</span><span class="chip">Weaviate</span></div>
+        <span class="soon">client work · code not public</span>
       </div>
 
       <div class="card">
+        <div class="ctx">ClearQuote · 2021 · client work</div>
+        <div class="tag">Computer Vision · Vehicle Damage Assessment</div>
+        <h3>Vehicle Damage &amp; Color Detection</h3>
+        <p>Detectron2 Mask R-CNN models for car-lamp and alloy-wheel damage detection on custom automotive data, benchmarked against the production model, plus car-color identification comparing multiple PyTorch classifiers across RGB, HSV and LAB color spaces.</p>
+        <div class="impact">Per-class F1 0.48–0.80 on lamp damage · ~71% color-identification accuracy</div>
+        <div class="chips"><span class="chip">Detectron2</span><span class="chip">Mask R-CNN</span><span class="chip">PyTorch</span><span class="chip">OpenCV</span></div>
+        <span class="soon">client work · code not public</span>
+      </div>
+
+      <div class="card">
+        <div class="ctx">Tata Elxsi · 2021–2023 · plus personal rebuild</div>
+        <div class="tag">Computer Vision · Perception · Robotics</div>
+        <h3>6-DoF Object Pose Estimation</h3>
+        <p>At Tata Elxsi, evaluated, reconfigured and retrained pose-estimation models (PoseCNN, EfficientPose, FoundationPose) with ICP refinement for a robotic-manipulation use case, and built an automated validation pipeline for synthetic 3D pose annotations, containerized in Docker. Later rebuilt a FoundationPose pipeline independently, evaluated on the LM-O dataset across four validated stages, with an RViz2 visualizer for inspecting predicted poses.</p>
+        <div class="impact">~60% pose accuracy on the client use case · ~50% less manual annotation review</div>
+        <div class="chips"><span class="chip">FoundationPose</span><span class="chip">PoseCNN</span><span class="chip">ICP</span><span class="chip">ROS2/RViz2</span><span class="chip">Docker</span></div>
+        <a class="glink" href="https://github.com/yjtrx/6D_object_pose_estimation" target="_blank" rel="noopener">view personal rebuild on github →</a>
+      </div>
+
+      <div class="card">
+        <div class="ctx">Northeastern University · 2026</div>
+        <div class="tag">Imitation Learning · Robotics</div>
+        <h3>Behavior Cloning vs. DAgger on MuJoCo</h3>
+        <p>Implemented and compared Behavior Cloning and DAgger in PyTorch across MuJoCo continuous-control tasks (Hopper, Walker2d, HalfCheetah), analyzing distribution shift as the driver of Behavior Cloning failure. Rewrote the expert-policy loader in NumPy to remove a TensorFlow/Python 3.12 dependency conflict.</p>
+        <div class="impact">DAgger recovered up to ~82% of expert performance (HalfCheetah), 11–15× over Behavior Cloning</div>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">MuJoCo</span><span class="chip">DAgger</span><span class="chip">NumPy</span></div>
+        <!-- Replace with a "view on github →" link once the repo is public -->
+        <span class="soon">course project</span>
+      </div>
+
+      <div class="card">
+        <div class="ctx">Northeastern University · 2026</div>
+        <div class="tag">MLOps · Cloud · Explainable AI</div>
+        <h3>Cloud MLOps &amp; Model Monitoring (Vertex AI)</h3>
+        <p>Because unmonitored models silently degrade as production data drifts, trained and monitored ML models on Google Cloud Vertex AI (AutoML), serving explainable-AI feature attributions through a REST API and setting up a skew and drift-monitoring pipeline.</p>
+        <div class="impact">Full lifecycle on GCP: training → explanations via REST → skew/drift monitoring</div>
+        <div class="chips"><span class="chip">Vertex AI</span><span class="chip">AutoML</span><span class="chip">Explainable AI</span><span class="chip">Drift Monitoring</span></div>
+        <span class="soon">course project</span>
+      </div>
+
+      <div class="card">
+        <div class="ctx">Great Learning · 2020–2021 · published</div>
         <div class="tag">Computer Vision · Published (IEEE)</div>
         <h3>American Sign Language Detection: Instance-Based Segmentation</h3>
-        <p>An instance-segmentation model that recognizes ASL words (not just fingerspelling) from the ASL Lexicon Video dataset. Built a custom key-frame (dominant-frame) extraction algorithm in OpenCV to turn redundant video into an as-per-requirement image dataset, with manual labeling, reaching ~90% average IoU on test. Published and presented at IEEE IEMTRONICS 2021.</p>
+        <p>An instance-segmentation model that recognizes ASL words (not just fingerspelling) from the ASL Lexicon Video dataset. Built a custom key-frame (dominant-frame) extraction algorithm in OpenCV to turn redundant video into an as-per-requirement image dataset, with manual labeling.</p>
+        <div class="impact">~90% average IoU on test · published and presented at IEEE IEMTRONICS 2021</div>
         <div class="chips"><span class="chip">Instance Segmentation</span><span class="chip">Key-Frame Extraction</span><span class="chip">OpenCV</span><span class="chip">Python</span></div>
         <a class="glink" href="https://ieeexplore.ieee.org/document/9422601" target="_blank" rel="noopener">read paper →</a>
       </div>
 
+    </div>
+
+    <div class="subhead">ls projects/more/</div>
+    <ul class="more">
+      <li><b>Real-Time Face Detection &amp; Recognition</b> <span class="where">· Necesario Innovations · 2021</span><br>Face detection at ~100 ms and ONNX face recognition in under 0.2 s, served through REST APIs, plus gesture detection with MediaPipe.</li>
+      <li><b>Financial Sentiment Classification</b> <span class="where">· Northeastern</span><br>Compared ULMFiT against TF-IDF with classical classifiers on Financial PhraseBank, and recommended the interpretable TF-IDF + Logistic Regression model for ~50–170× faster, auditable inference in regulated finance.</li>
+      <li><b>Diabetes Prevention: Population-Health &amp; Cost Strategy</b> <span class="where">· Northeastern · team lead</span><br>Owned the MEPS cost and utilization analysis in Python, finding low-income diabetics cost 2.7× more, and recommended a targeted pharmacist-led Medication Therapy Management program.</li>
+      <li><b>Aadhaar Card Masking</b> <span class="where">· Personal project</span><br>A Python, OpenCV and PyTesseract pipeline that detects card orientation, OCR-extracts the ID number, and masks all but the last four digits.</li>
+    </ul>
+
+    <div class="subhead">cat achievements.txt</div>
+    <div class="ach">
+      <span>Winner, Great Learning &quot;Hack of all Trades&quot; hackathon (2019)</span>
+      <span>Selected for Tata Elxsi's Young Leads program</span>
+      <span>Presenter, IEEE IEMTRONICS 2021</span>
     </div>
   </div>
 </section>
